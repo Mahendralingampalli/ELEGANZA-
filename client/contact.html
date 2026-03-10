@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Contact Eleganza Formal Wear. Reach our team for sizing help, order support, returns, and business inquiries.">
+    <meta name="theme-color" content="#0f0f1a">
+    <title>Contact Us | Eleganza</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ELEGANZA</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="auth-logged-out"><span class="nav-btn" onclick="showLoginModal()">Login</span></li>
+                <li class="auth-logged-in" style="display:none"><span class="nav-btn"
+                        onclick="handleLogout()">Logout</span></li>
+                <li><a href="cart.html" class="cart-icon">Cart <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-hero">
+        <h1>Contact Us</h1>
+        <p>We'd love to hear from you. Get in touch with our team.</p>
+    </div>
+
+    <main class="container">
+        <div class="breadcrumb"><a href="/">Home</a><span class="separator">›</span><span>Contact</span></div>
+
+        <div class="contact-grid">
+            <div>
+                <div class="contact-info-card">
+                    <h3>📍 Visit Us</h3>
+                    <p>123 Fashion Avenue, Suite 500<br>Mumbai, Maharashtra 400001<br>India</p>
+                </div>
+                <div class="contact-info-card">
+                    <h3>📞 Call Us</h3>
+                    <p>+91 1800-ELEGANZA<br>Mon - Sat, 9am - 8pm IST</p>
+                </div>
+                <div class="contact-info-card">
+                    <h3>📧 Email Us</h3>
+                    <p>support@eleganza.com<br>business@eleganza.com</p>
+                </div>
+                <div class="contact-info-card">
+                    <h3>🌐 Follow Us</h3>
+                    <p>Instagram: @eleganza_formal<br>Twitter: @eleganza<br>Facebook: /eleganza</p>
+                </div>
+            </div>
+            <div>
+                <h2 style="font-family:var(--heading);font-size:1.8rem;margin-bottom:1.5rem;color:var(--text)">Send Us a
+                    Message</h2>
+                <form onsubmit="submitContact(event)" id="contactForm">
+                    <div class="form-group"><label>Your Name</label><input name="name" required></div>
+                    <div class="form-group"><label>Email Address</label><input type="email" name="email" required></div>
+                    <div class="form-group">
+                        <label>Subject</label>
+                        <select name="subject" required>
+                            <option value="">Select a subject</option>
+                            <option value="General Inquiry">General Inquiry</option>
+                            <option value="Order Support">Order Support</option>
+                            <option value="Sizing Help">Sizing Help</option>
+                            <option value="Returns & Exchanges">Returns & Exchanges</option>
+                            <option value="Business Partnership">Business Partnership</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group"><label>Message</label><textarea name="message" rows="6" required
+                            placeholder="Tell us how we can help..."></textarea></div>
+                    <button type="submit" class="form-submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ELEGANZA</h3>
+                <p>Premium Formal Wear Since 2024</p>
+            </div>
+            <div class="footer-links">
+                <a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Eleganza Formal Wear. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="auth-modal" onclick="if(event.target===this)closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="login-form-section">
+                <h2 class="modal-title">Welcome Back</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group"><label>Username</label><input name="username" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required>
+                    </div><button type="submit" class="form-submit" style="width:100%">Login</button>
+                </form>
+                <p class="modal-switch">No account? <a onclick="showRegisterModal()">Sign Up</a></p>
+            </div>
+            <div id="register-form-section" style="display:none">
+                <h2 class="modal-title">Create Account</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group"><label>Full Name</label><input name="full_name" required></div>
+                    <div class="form-group"><label>Username</label><input name="username" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required
+                            minlength="4"></div>
+                    <div class="form-group"><label>Confirm</label><input type="password" name="confirm_password"
+                            required></div><button type="submit" class="form-submit" style="width:100%">Sign Up</button>
+                </form>
+                <p class="modal-switch">Have an account? <a onclick="showLoginModal()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        async function submitContact(e) {
+            e.preventDefault();
+            const form = e.target;
+            const res = await fetch('/api/contact', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    name: form.name.value, email: form.email.value,
+                    subject: form.subject.value, message: form.message.value
+                })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                showToast('Message sent successfully! We\'ll get back to you soon. 📩');
+                form.reset();
+            } else {
+                showToast(data.error || 'Failed to send message', 'error');
+            }
+        }
+    </script>
+</body>
+
+</html>

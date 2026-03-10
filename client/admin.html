@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel | Eleganza</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== ADMIN LAYOUT ===== */
+        .admin-layout { display:flex; gap:0; min-height:calc(100vh - 80px); }
+        .admin-sidebar { width:250px; background:var(--primary); padding:1.5rem 0; border-right:1px solid var(--border); position:sticky; top:80px; height:calc(100vh - 80px); overflow-y:auto; flex-shrink:0; }
+        .admin-sidebar h3 { padding:0 1.5rem; font-family:var(--heading); color:var(--accent); margin-bottom:1.5rem; font-size:1rem; letter-spacing:2px; }
+        .sidebar-nav { list-style:none; padding:0; margin:0; }
+        .sidebar-nav li { list-style:none; }
+        .sidebar-nav a,.sidebar-nav button { display:flex; align-items:center; gap:10px; width:100%; padding:12px 1.5rem; border:none; background:none; color:var(--text-light); cursor:pointer; font-size:.9rem; text-decoration:none; transition:all .2s; font-family:var(--body); text-align:left; }
+        .sidebar-nav a:hover,.sidebar-nav button:hover,.sidebar-nav .active { background:rgba(196,167,71,.1); color:var(--accent); border-left:3px solid var(--accent); }
+        .sidebar-nav .icon { font-size:1.1rem; width:22px; text-align:center; }
+        .sidebar-nav .badge { margin-left:auto; background:var(--accent); color:var(--primary); padding:2px 8px; border-radius:10px; font-size:.7rem; font-weight:700; }
+        .admin-main { flex:1; padding:2rem; overflow-x:hidden; }
+        .admin-page { display:none; }
+        .admin-page.active { display:block; animation:fadeIn .3s ease; }
+        @keyframes fadeIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:none} }
+
+        /* ===== HEADER & STATS ===== */
+        .admin-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:2rem; flex-wrap:wrap; gap:1rem; }
+        .admin-header h2 { font-family:var(--heading); font-size:1.8rem; color:var(--text); margin:0; }
+        .admin-header .actions { display:flex; gap:.5rem; }
+        .stats-row { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:1.2rem; margin-bottom:2rem; }
+        .stat-box { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); padding:1.2rem; display:flex; align-items:center; gap:1rem; transition:transform .2s,box-shadow .2s; }
+        .stat-box:hover { transform:translateY(-2px); box-shadow:0 4px 15px rgba(0,0,0,.15); }
+        .stat-box .icon { font-size:2rem; width:50px; height:50px; display:flex; align-items:center; justify-content:center; border-radius:12px; background:rgba(196,167,71,.1); }
+        .stat-box .info h4 { margin:0; color:var(--text-light); font-size:.8rem; text-transform:uppercase; letter-spacing:1px; font-weight:400; }
+        .stat-box .info .value { font-size:1.6rem; font-weight:700; color:var(--text); margin-top:2px; }
+        .stat-box.alert { border-color:#ff4757; }
+        .stat-box.alert .icon { background:rgba(255,71,87,.1); }
+
+        /* ===== DATA CARD & TABLE ===== */
+        .data-card { background:var(--card-bg); border:1px solid var(--border); border-radius:var(--radius); padding:1.5rem; margin-bottom:1.5rem; }
+        .data-card h3 { margin:0 0 1rem; font-family:var(--heading); font-size:1.2rem; color:var(--text); }
+        .admin-table { width:100%; border-collapse:collapse; font-size:.85rem; }
+        .admin-table th { background:rgba(196,167,71,.08); color:var(--accent); font-weight:600; text-transform:uppercase; font-size:.75rem; letter-spacing:1px; padding:10px 12px; text-align:left; white-space:nowrap; }
+        .admin-table td { padding:10px 12px; border-bottom:1px solid var(--border); color:var(--text); vertical-align:middle; }
+        .admin-table tr:hover td { background:rgba(196,167,71,.03); }
+        .admin-table img { width:45px; height:45px; object-fit:cover; border-radius:6px; }
+
+        /* ===== BUTTONS ===== */
+        .btn-sm { padding:5px 12px; border-radius:4px; font-size:.78rem; cursor:pointer; border:1px solid var(--border); background:transparent; color:var(--text); transition:all .2s; }
+        .btn-sm:hover { background:var(--accent); color:var(--primary); border-color:var(--accent); }
+        .btn-sm.danger { border-color:#ff4757; color:#ff4757; }
+        .btn-sm.danger:hover { background:#ff4757; color:#fff; }
+        .btn-sm.success { border-color:#2ed573; color:#2ed573; }
+        .btn-sm.success:hover { background:#2ed573; color:#fff; }
+        .btn-sm.primary { background:var(--accent); color:var(--primary); border-color:var(--accent); }
+        .btn-sm.primary:hover { opacity:.85; }
+        .btn-sm.info { border-color:#3498db; color:#3498db; }
+        .btn-sm.info:hover { background:#3498db; color:#fff; }
+
+        /* ===== FORMS ===== */
+        .status-select { padding:5px 8px; border-radius:4px; border:1px solid var(--border); background:var(--bg); color:var(--text); font-size:.8rem; cursor:pointer; }
+        .form-row { display:grid; grid-template-columns:1fr 1fr; gap:1rem; }
+        .form-row .form-group { margin-bottom:.5rem; }
+        .inline-form { display:flex; gap:.5rem; align-items:flex-end; flex-wrap:wrap; }
+        .inline-form .form-group { flex:1; min-width:120px; }
+        .inline-form .form-group label { font-size:.75rem; }
+        .inline-form .form-group input,.inline-form .form-group select { padding:6px 10px; font-size:.85rem; }
+
+        /* ===== TOGGLE ===== */
+        .toggle-switch { position:relative; width:42px; height:22px; display:inline-block; }
+        .toggle-switch input { opacity:0; width:0; height:0; }
+        .toggle-slider { position:absolute; top:0;left:0;right:0;bottom:0; background:var(--border); border-radius:22px; cursor:pointer; transition:.3s; }
+        .toggle-slider::before { content:''; position:absolute; height:16px; width:16px; left:3px; bottom:3px; background:#fff; border-radius:50%; transition:.3s; }
+        .toggle-switch input:checked+.toggle-slider { background:var(--accent); }
+        .toggle-switch input:checked+.toggle-slider::before { transform:translateX(20px); }
+
+        /* ===== MISC ===== */
+        .msg-preview { max-width:200px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:var(--text-light); font-size:.8rem; }
+        .search-admin { display:flex; gap:.5rem; margin-bottom:1rem; }
+        .search-admin input { flex:1; padding:8px 14px; border:1px solid var(--border); border-radius:var(--radius); background:var(--bg); color:var(--text); font-size:.85rem; }
+        .img-preview { width:80px; height:80px; object-fit:cover; border-radius:8px; border:2px solid var(--border); margin-top:6px; }
+        .grid-2 { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+
+        /* ===== CHART BARS ===== */
+        .chart-bar-wrap { display:flex; align-items:flex-end; gap:6px; height:120px; padding-top:10px; }
+        .chart-col { display:flex; flex-direction:column; align-items:center; flex:1; gap:4px; }
+        .chart-bar { width:100%; min-width:18px; background:linear-gradient(180deg,var(--accent),#b8952e); border-radius:4px 4px 0 0; transition:height .5s ease; }
+        .chart-label { font-size:.6rem; color:var(--text-light); text-align:center; white-space:nowrap; }
+        .chart-val { font-size:.65rem; color:var(--accent); font-weight:700; }
+
+        /* ===== STATUS BADGES ===== */
+        .s-badge { padding:3px 10px; border-radius:20px; font-size:.72rem; font-weight:600; text-transform:capitalize; }
+        .s-pending { background:rgba(255,165,0,.15); color:#f39c12; }
+        .s-confirmed { background:rgba(52,152,219,.15); color:#3498db; }
+        .s-shipped { background:rgba(155,89,182,.15); color:#9b59b6; }
+        .s-delivered { background:rgba(46,213,115,.15); color:#2ed573; }
+        .s-cancelled { background:rgba(255,71,87,.15); color:#ff4757; }
+
+        /* ===== MODAL ===== */
+        .admin-modal-overlay { display:none; position:fixed; top:0;left:0;right:0;bottom:0; background:rgba(0,0,0,.6); z-index:1000; align-items:center; justify-content:center; backdrop-filter:blur(4px); }
+        .admin-modal-overlay.open { display:flex; }
+        .admin-modal { background:var(--card-bg); border:1px solid var(--border); border-radius:12px; padding:2rem; max-width:650px; width:92%; max-height:85vh; overflow-y:auto; animation:fadeIn .25s ease; }
+        .admin-modal h3 { font-family:var(--heading); margin:0 0 1.2rem; font-size:1.4rem; color:var(--text); }
+        .admin-modal .close-btn { float:right; background:none; border:none; color:var(--text-light); font-size:1.4rem; cursor:pointer; }
+        .admin-modal .close-btn:hover { color:var(--accent); }
+        .order-detail-grid { display:grid; grid-template-columns:1fr 1fr; gap:.8rem; margin-bottom:1rem; }
+        .order-detail-grid .label { color:var(--text-light); font-size:.8rem; text-transform:uppercase; letter-spacing:.5px; }
+        .order-detail-grid .val { color:var(--text); font-weight:600; }
+
+        /* ===== TOP PRODUCTS LIST ===== */
+        .top-product-row { display:flex; align-items:center; gap:10px; padding:6px 0; border-bottom:1px solid var(--border); }
+        .top-product-row:last-child { border:none; }
+        .top-product-row img { width:36px; height:36px; border-radius:6px; object-fit:cover; }
+        .top-product-row .name { flex:1; font-size:.85rem; }
+        .top-product-row .sold { color:var(--accent); font-weight:700; font-size:.85rem; }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:768px) {
+            .admin-layout { flex-direction:column; }
+            .admin-sidebar { width:100%; height:auto; position:static; border-right:none; border-bottom:1px solid var(--border); }
+            .sidebar-nav { display:flex; overflow-x:auto; padding:0 1rem; }
+            .sidebar-nav a,.sidebar-nav button { white-space:nowrap; padding:10px 16px; }
+            .sidebar-nav .active { border-left:none; border-bottom:3px solid var(--accent); }
+            .form-row,.grid-2,.order-detail-grid { grid-template-columns:1fr; }
+            .stats-row { grid-template-columns:repeat(2,1fr); }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ELEGANZA</a>
+            <ul class="nav-links">
+                <li><a href="/">Store</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="admin.html" style="color:var(--accent)">Admin</a></li>
+                <li><span class="nav-btn" onclick="handleLogout()">Logout</span></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="admin-layout">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <h3>⚙ ADMIN</h3>
+            <ul class="sidebar-nav">
+                <li><button class="active" onclick="switchTab('dashboard',this)"><span class="icon">📊</span>Dashboard</button></li>
+                <li><button onclick="switchTab('analytics',this)"><span class="icon">📈</span>Analytics</button></li>
+                <li><button onclick="switchTab('products',this)"><span class="icon">📦</span>Products</button></li>
+                <li><button onclick="switchTab('categories',this)"><span class="icon">🏷️</span>Categories</button></li>
+                <li><button onclick="switchTab('orders',this)"><span class="icon">🛒</span>Orders <span class="badge" id="badgeOrders"></span></button></li>
+                <li><button onclick="switchTab('users',this)"><span class="icon">👥</span>Users</button></li>
+                <li><button onclick="switchTab('coupons',this)"><span class="icon">🎫</span>Coupons</button></li>
+                <li><button onclick="switchTab('reviews',this)"><span class="icon">⭐</span>Reviews</button></li>
+                <li><button onclick="switchTab('messages',this)"><span class="icon">📬</span>Messages <span class="badge" id="badgeMsgs"></span></button></li>
+                <li style="margin-top:auto;border-top:1px solid var(--border);padding-top:.5rem"><a href="/"><span class="icon">🏠</span>Back to Store</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <div class="admin-main">
+
+            <!-- ========== DASHBOARD ========== -->
+            <div class="admin-page active" id="page-dashboard">
+                <div class="admin-header"><h2>Dashboard Overview</h2></div>
+                <div class="stats-row" id="statsRow"><div class="loading">Loading...</div></div>
+                <div class="grid-2">
+                    <div class="data-card"><h3>📦 Recent Orders</h3><div style="overflow-x:auto"><table class="admin-table" id="dashOrders"><tbody><tr><td>Loading...</td></tr></tbody></table></div></div>
+                    <div class="data-card"><h3>📬 Recent Messages</h3><div style="overflow-x:auto"><table class="admin-table" id="dashMessages"><tbody><tr><td>Loading...</td></tr></tbody></table></div></div>
+                </div>
+            </div>
+
+            <!-- ========== ANALYTICS ========== -->
+            <div class="admin-page" id="page-analytics">
+                <div class="admin-header"><h2>Analytics & Reports</h2></div>
+                <div class="stats-row" id="analyticsStats"><div class="loading">Loading...</div></div>
+                <div class="grid-2">
+                    <div class="data-card"><h3>📊 Monthly Revenue</h3><div id="revenueChart" class="chart-bar-wrap"></div></div>
+                    <div class="data-card"><h3>🏆 Top Selling Products</h3><div id="topProducts"></div></div>
+                </div>
+                <div class="grid-2">
+                    <div class="data-card"><h3>📂 Revenue by Category</h3><div id="categoryChart"></div></div>
+                    <div class="data-card"><h3>📋 Order Status Breakdown</h3><div id="statusChart"></div></div>
+                </div>
+            </div>
+
+            <!-- ========== PRODUCTS ========== -->
+            <div class="admin-page" id="page-products">
+                <div class="admin-header"><h2>Manage Products</h2><div class="actions"><button class="btn-sm primary" onclick="toggleAddProduct()">+ Add Product</button></div></div>
+                <div class="data-card" id="addProductForm" style="display:none">
+                    <h3 id="productFormTitle">Add New Product</h3>
+                    <form onsubmit="saveProduct(event)" id="prodForm">
+                        <input type="hidden" name="edit_id" value="">
+                        <div class="form-row">
+                            <div class="form-group"><label>Product Name *</label><input name="name" required></div>
+                            <div class="form-group"><label>URL Slug *</label><input name="slug" required placeholder="e.g. classic-black-tuxedo"></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Category *</label><select name="category_id" required id="prodCatSelect"><option value="1">Men Formal</option><option value="2">Women Formal</option></select></div>
+                            <div class="form-group"><label>Price (₹) *</label><input name="price" type="number" step="0.01" required></div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group"><label>Stock</label><input name="stock" type="number" value="50"></div>
+                            <div class="form-group"><label>Sizes</label><input name="sizes" value="S,M,L,XL,XXL"></div>
+                        </div>
+                        <div class="form-group"><label>Image URL</label><input name="image_url" placeholder="https://images.pexels.com/..." oninput="previewImg(this.value)"></div>
+                        <img id="imgPreview" class="img-preview" style="display:none" alt="Preview">
+                        <div class="form-group"><label>Description</label><textarea name="description" rows="3"></textarea></div>
+                        <div class="form-group"><label><input type="checkbox" name="featured" value="1"> Featured Product</label></div>
+                        <div style="display:flex;gap:.5rem">
+                            <button type="submit" class="btn-sm primary">Save Product</button>
+                            <button type="button" class="btn-sm" onclick="toggleAddProduct()">Cancel</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="search-admin"><input type="text" id="searchProducts" placeholder="Search products..." oninput="filterProducts()"></div>
+                <div style="overflow-x:auto">
+                    <table class="admin-table"><thead><tr><th></th><th>Name</th><th>Category</th><th>Price</th><th>Stock</th><th>Featured</th><th>Actions</th></tr></thead><tbody id="productsBody"><tr><td colspan="7">Loading...</td></tr></tbody></table>
+                </div>
+            </div>
+
+            <!-- ========== CATEGORIES ========== -->
+            <div class="admin-page" id="page-categories">
+                <div class="admin-header"><h2>Manage Categories</h2><div class="actions"><button class="btn-sm primary" onclick="toggleAddCategory()">+ Add Category</button></div></div>
+                <div class="data-card" id="addCategoryForm" style="display:none">
+                    <h3 id="catFormTitle">Add New Category</h3>
+                    <form onsubmit="saveCategory(event)" id="catForm" class="inline-form">
+                        <input type="hidden" name="edit_id" value="">
+                        <div class="form-group"><label>Name *</label><input name="name" required placeholder="Kids Formal"></div>
+                        <div class="form-group"><label>Slug *</label><input name="slug" required placeholder="kids-formal"></div>
+                        <div class="form-group" style="flex:2"><label>Description</label><input name="description" placeholder="Description"></div>
+                        <button type="submit" class="btn-sm primary" style="height:36px">Save</button>
+                        <button type="button" class="btn-sm" style="height:36px" onclick="toggleAddCategory()">Cancel</button>
+                    </form>
+                </div>
+                <div style="overflow-x:auto">
+                    <table class="admin-table"><thead><tr><th>ID</th><th>Name</th><th>Slug</th><th>Description</th><th>Products</th><th>Actions</th></tr></thead><tbody id="categoriesBody"><tr><td colspan="6">Loading...</td></tr></tbody></table>
+                </div>
+            </div>
+
+            <!-- ========== ORDERS ========== -->
+            <div class="admin-page" id="page-orders">
+                <div class="admin-header"><h2>Manage Orders</h2></div>
+                <div class="search-admin"><input type="text" id="searchOrders" placeholder="Search by customer or order #..." oninput="filterOrders()"></div>
+                <div style="overflow-x:auto">
+                    <table class="admin-table"><thead><tr><th>ID</th><th>Customer</th><th>Items</th><th>Total</th><th>Coupon</th><th>Status</th><th>Date</th><th>Actions</th></tr></thead><tbody id="ordersBody"><tr><td colspan="8">Loading...</td></tr></tbody></table>
+                </div>
+            </div>
+
+            <!-- ========== USERS ========== -->
+            <div class="admin-page" id="page-users">
+                <div class="admin-header"><h2>Manage Users</h2></div>
+                <div class="search-admin"><input type="text" id="searchUsers" placeholder="Search users..." oninput="filterUsers()"></div>
+                <div style="overflow-x:auto">
+                    <table class="admin-table"><thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Name</th><th>Role</th><th>Joined</th><th>Actions</th></tr></thead><tbody id="usersBody"><tr><td colspan="7">Loading...</td></tr></tbody></table>
+                </div>
+            </div>
+
+            <!-- ========== COUPONS ========== -->
+            <div class="admin-page" id="page-coupons">
+                <div class="admin-header"><h2>Manage Coupons</h2><div class="actions"><button class="btn-sm primary" onclick="toggleAddCoupon()">+ Add Coupon</button></div></div>
+                <div class="data-card" id="addCouponForm" style="display:none">
+                    <h3>Create New Coupon</h3>
+                    <form onsubmit="saveCoupon(event)" class="inline-form">
+                        <div class="form-group"><label>Code</label><input name="code" required placeholder="SUMMER20" style="text-transform:uppercase"></div>
+                        <div class="form-group"><label>Discount %</label><input name="discount_percent" type="number" required min="1" max="100"></div>
+                        <div class="form-group"><label>Min Order (₹)</label><input name="min_order" type="number" value="0"></div>
+                        <div class="form-group"><label>Max Uses</label><input name="max_uses" type="number" value="100"></div>
+                        <div class="form-group"><label>Expires</label><input name="expires_at" type="date"></div>
+                        <button type="submit" class="btn-sm primary" style="height:36px">Create</button>
+                        <button type="button" class="btn-sm" style="height:36px" onclick="toggleAddCoupon()">Cancel</button>
+                    </form>
+                </div>
+                <div style="overflow-x:auto">
+                    <table class="admin-table"><thead><tr><th>Code</th><th>Discount</th><th>Min Order</th><th>Max Uses</th><th>Used</th><th>Expires</th><th>Active</th><th>Actions</th></tr></thead><tbody id="couponsBody"><tr><td colspan="8">Loading...</td></tr></tbody></table>
+                </div>
+            </div>
+
+            <!-- ========== REVIEWS ========== -->
+            <div class="admin-page" id="page-reviews">
+                <div class="admin-header"><h2>Manage Reviews</h2></div>
+                <div style="overflow-x:auto">
+                    <table class="admin-table"><thead><tr><th>User</th><th>Product</th><th>Rating</th><th>Comment</th><th>Date</th><th>Actions</th></tr></thead><tbody id="reviewsBody"><tr><td colspan="6">Loading...</td></tr></tbody></table>
+                </div>
+            </div>
+
+            <!-- ========== MESSAGES ========== -->
+            <div class="admin-page" id="page-messages">
+                <div class="admin-header"><h2>Contact Messages</h2></div>
+                <div style="overflow-x:auto">
+                    <table class="admin-table"><thead><tr><th>Status</th><th>Name</th><th>Email</th><th>Subject</th><th>Message</th><th>Date</th><th>Actions</th></tr></thead><tbody id="messagesBody"><tr><td colspan="7">Loading...</td></tr></tbody></table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Order Detail Modal -->
+    <div class="admin-modal-overlay" id="orderModal" onclick="if(event.target===this)closeOrderModal()">
+        <div class="admin-modal">
+            <button class="close-btn" onclick="closeOrderModal()">✕</button>
+            <h3 id="orderModalTitle">Order Details</h3>
+            <div id="orderModalBody"></div>
+        </div>
+    </div>
+
+    <!-- Message Detail Modal -->
+    <div class="admin-modal-overlay" id="msgModal" onclick="if(event.target===this)closeMsgModal()">
+        <div class="admin-modal">
+            <button class="close-btn" onclick="closeMsgModal()">✕</button>
+            <h3>Message Details</h3>
+            <div id="msgModalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // ========== GLOBALS ==========
+        let allProducts=[],allOrders=[],allUsers=[],allCoupons=[],allReviews=[],allMessages=[],allCategories=[];
+        const API=window.API||'';
+
+        // ========== TAB NAVIGATION ==========
+        function switchTab(tab,btn){
+            document.querySelectorAll('.admin-page').forEach(p=>p.classList.remove('active'));
+            document.querySelectorAll('.sidebar-nav button,.sidebar-nav a').forEach(b=>b.classList.remove('active'));
+            document.getElementById('page-'+tab).classList.add('active');
+            if(btn)btn.classList.add('active');
+            const loaders={dashboard:loadDashboard,analytics:loadAnalytics,products:loadProducts,categories:loadCategories,orders:loadOrders,users:loadUsers,coupons:loadCoupons,reviews:loadReviews,messages:loadMessages};
+            if(loaders[tab])loaders[tab]();
+        }
+
+        // ========== DASHBOARD ==========
+        async function loadDashboard(){
+            try{
+                const res=await fetch('/api/admin/dashboard',{credentials:'include'});
+                if(res.status===401||res.status===403){showToast('Admin access required','error');window.location.href='/';return;}
+                const d=await res.json();
+                document.getElementById('statsRow').innerHTML=`
+                <div class="stat-box"><div class="icon">📦</div><div class="info"><h4>Products</h4><div class="value">${d.total_products}</div></div></div>
+                <div class="stat-box"><div class="icon">🛒</div><div class="info"><h4>Total Orders</h4><div class="value">${d.total_orders}</div></div></div>
+                <div class="stat-box"><div class="icon">👥</div><div class="info"><h4>Users</h4><div class="value">${d.total_users}</div></div></div>
+                <div class="stat-box"><div class="icon">💰</div><div class="info"><h4>Revenue</h4><div class="value">₹${d.total_revenue.toFixed(0)}</div></div></div>
+                <div class="stat-box"><div class="icon">⭐</div><div class="info"><h4>Reviews</h4><div class="value">${d.total_reviews}</div></div></div>
+                <div class="stat-box"><div class="icon">📬</div><div class="info"><h4>Unread Msgs</h4><div class="value">${d.total_messages}</div></div></div>
+                <div class="stat-box ${d.low_stock>0?'alert':''}"><div class="icon">⚠️</div><div class="info"><h4>Low Stock</h4><div class="value">${d.low_stock}</div></div></div>`;
+                const bo=document.getElementById('badgeOrders'),bm=document.getElementById('badgeMsgs');
+                if(bo)bo.textContent=d.total_orders||'';
+                if(bm)bm.textContent=d.total_messages||'';
+                const ot=document.getElementById('dashOrders');
+                ot.innerHTML=d.recent_orders.length===0?'<tbody><tr><td style="text-align:center;color:var(--text-light)">No orders yet</td></tr></tbody>':`<thead><tr><th>#</th><th>Customer</th><th>Total</th><th>Status</th></tr></thead><tbody>${d.recent_orders.slice(0,5).map(o=>`<tr><td>${o.id}</td><td>${o.username||'Guest'}</td><td>₹${o.total_amount.toFixed(0)}</td><td><span class="s-badge s-${o.status}">${o.status}</span></td></tr>`).join('')}</tbody>`;
+                const mt=document.getElementById('dashMessages');
+                mt.innerHTML=d.recent_messages.length===0?'<tbody><tr><td style="text-align:center;color:var(--text-light)">No messages</td></tr></tbody>':`<thead><tr><th>From</th><th>Subject</th><th>Status</th></tr></thead><tbody>${d.recent_messages.slice(0,5).map(m=>`<tr style="${m.read_status?'':'font-weight:bold'}"><td>${m.name}</td><td>${m.subject}</td><td>${m.read_status?'✓':'●'}</td></tr>`).join('')}</tbody>`;
+            }catch(err){document.getElementById('statsRow').innerHTML='<p style="color:red">Failed to load</p>';}
+        }
+
+        // ========== ANALYTICS ==========
+        async function loadAnalytics(){
+            try{
+                const res=await fetch('/api/admin/analytics',{credentials:'include'});
+                const d=await res.json();
+                // Summary stats
+                document.getElementById('analyticsStats').innerHTML=`
+                <div class="stat-box"><div class="icon">📅</div><div class="info"><h4>Orders (30d)</h4><div class="value">${d.recent_stats.orders_30d}</div></div></div>
+                <div class="stat-box"><div class="icon">💵</div><div class="info"><h4>Revenue (30d)</h4><div class="value">₹${d.recent_stats.revenue_30d.toFixed(0)}</div></div></div>
+                <div class="stat-box"><div class="icon">📊</div><div class="info"><h4>Avg Order Value</h4><div class="value">₹${d.recent_stats.avg_order_value.toFixed(0)}</div></div></div>`;
+                // Revenue chart
+                const months=d.monthly_revenue.reverse();
+                const maxRev=Math.max(...months.map(m=>m.revenue),1);
+                document.getElementById('revenueChart').innerHTML=months.length===0?'<p style="color:var(--text-light)">No data</p>':months.map(m=>`<div class="chart-col"><div class="chart-val">₹${Math.round(m.revenue)}</div><div class="chart-bar" style="height:${Math.max((m.revenue/maxRev)*100,4)}%"></div><div class="chart-label">${m.month.slice(5)}</div></div>`).join('');
+                // Top products
+                document.getElementById('topProducts').innerHTML=d.top_products.length===0?'<p style="color:var(--text-light)">No sales yet</p>':d.top_products.map((p,i)=>`<div class="top-product-row"><span style="color:var(--accent);font-weight:700;width:20px">${i+1}</span><img src="${p.image_url}" onerror="this.src='https://via.placeholder.com/36'" alt=""><div class="name">${p.name}</div><div class="sold">${p.total_sold} sold</div></div>`).join('');
+                // Category revenue
+                document.getElementById('categoryChart').innerHTML=d.category_revenue.length===0?'<p style="color:var(--text-light)">No data</p>':d.category_revenue.map(c=>`<div style="display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--border)"><strong style="flex:1">${c.category}</strong><span style="color:var(--text-light)">${c.orders} orders</span><span style="color:var(--accent);font-weight:700">₹${Math.round(c.revenue)}</span></div>`).join('');
+                // Status breakdown
+                const colors={pending:'#f39c12',confirmed:'#3498db',shipped:'#9b59b6',delivered:'#2ed573',cancelled:'#ff4757'};
+                document.getElementById('statusChart').innerHTML=d.status_breakdown.length===0?'<p style="color:var(--text-light)">No orders</p>':d.status_breakdown.map(s=>`<div style="display:flex;align-items:center;gap:10px;padding:6px 0"><span class="s-badge s-${s.status}">${s.status}</span><div style="flex:1;height:8px;background:var(--border);border-radius:4px;overflow:hidden"><div style="height:100%;width:${s.count*10}%;background:${colors[s.status]||'#888'};border-radius:4px"></div></div><strong>${s.count}</strong></div>`).join('');
+            }catch(err){document.getElementById('analyticsStats').innerHTML='<p style="color:red">Failed to load analytics</p>';}
+        }
+
+        // ========== PRODUCTS ==========
+        async function loadProducts(){
+            const res=await fetch('/api/admin/products',{credentials:'include'});
+            allProducts=await res.json();renderProducts(allProducts);
+            // Also refresh category dropdown
+            try{const cr=await fetch('/api/admin/categories',{credentials:'include'});const cats=await cr.json();
+            document.getElementById('prodCatSelect').innerHTML=cats.map(c=>`<option value="${c.id}">${c.name}</option>`).join('');}catch(e){}
+        }
+        function renderProducts(list){
+            document.getElementById('productsBody').innerHTML=list.length===0?'<tr><td colspan="7" style="text-align:center">No products</td></tr>':
+            list.map(p=>`<tr>
+            <td><img src="${p.image_url}" alt="${p.name}" onerror="this.src='https://via.placeholder.com/45'"></td>
+            <td><strong>${p.name}</strong><br><small style="color:var(--text-light)">${p.slug}</small></td>
+            <td>${p.category_name}</td>
+            <td>₹${p.price.toFixed(2)}</td>
+            <td style="${p.stock<10?'color:#ff4757;font-weight:bold':''}">${p.stock}</td>
+            <td>${p.featured?'⭐':'—'}</td>
+            <td><button class="btn-sm" onclick="editProduct(${p.id})">Edit</button> <button class="btn-sm danger" onclick="deleteProduct(${p.id},'${p.name.replace(/'/g,"\\'")}')">Delete</button></td>
+            </tr>`).join('');
+        }
+        function filterProducts(){const q=document.getElementById('searchProducts').value.toLowerCase();renderProducts(allProducts.filter(p=>p.name.toLowerCase().includes(q)||p.category_name.toLowerCase().includes(q)));}
+        function previewImg(url){const el=document.getElementById('imgPreview');if(url){el.src=url;el.style.display='block';el.onerror=()=>{el.style.display='none'};}else el.style.display='none';}
+        function toggleAddProduct(){const f=document.getElementById('addProductForm');f.style.display=f.style.display==='none'?'block':'none';if(f.style.display==='none'){document.getElementById('prodForm').reset();document.querySelector('[name=edit_id]').value='';document.getElementById('productFormTitle').textContent='Add New Product';document.getElementById('imgPreview').style.display='none';}}
+        function editProduct(id){const p=allProducts.find(x=>x.id===id);if(!p)return;document.getElementById('addProductForm').style.display='block';document.getElementById('productFormTitle').textContent='Edit: '+p.name;const f=document.getElementById('prodForm');f.edit_id.value=id;f.name.value=p.name;f.slug.value=p.slug;f.category_id.value=p.category_id;f.price.value=p.price;f.stock.value=p.stock;f.sizes.value=p.sizes;f.image_url.value=p.image_url;f.description.value=p.description;f.featured.checked=p.featured==1;previewImg(p.image_url);window.scrollTo({top:document.getElementById('addProductForm').offsetTop-100,behavior:'smooth'});}
+        async function saveProduct(e){e.preventDefault();const f=e.target;const data={name:f.name.value,slug:f.slug.value,category_id:parseInt(f.category_id.value),price:parseFloat(f.price.value),stock:parseInt(f.stock.value),sizes:f.sizes.value,image_url:f.image_url.value,description:f.description.value,featured:f.featured.checked?1:0};const editId=f.edit_id.value;const url=editId?`/api/admin/products/${editId}`:'/api/admin/products';const method=editId?'PUT':'POST';const res=await fetch(url,{method,credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(res.ok){showToast(editId?'Product updated! ✏️':'Product added! 📦');toggleAddProduct();loadProducts();}else{const d=await res.json();showToast(d.error||'Failed','error');}}
+        async function deleteProduct(id,name){if(!confirm(`Delete "${name}"? This cannot be undone.`))return;const res=await fetch(`/api/admin/products/${id}`,{method:'DELETE',credentials:'include'});if(res.ok){showToast('Product deleted 🗑️');loadProducts();}}
+
+        // ========== CATEGORIES ==========
+        async function loadCategories(){const res=await fetch('/api/admin/categories',{credentials:'include'});allCategories=await res.json();renderCategories(allCategories);}
+        function renderCategories(list){
+            document.getElementById('categoriesBody').innerHTML=list.length===0?'<tr><td colspan="6" style="text-align:center">No categories</td></tr>':
+            list.map(c=>`<tr>
+            <td>${c.id}</td><td><strong>${c.name}</strong></td><td>${c.slug}</td><td>${c.description||'—'}</td>
+            <td><span style="color:var(--accent);font-weight:700">${c.product_count}</span></td>
+            <td><button class="btn-sm" onclick="editCategory(${c.id})">Edit</button> <button class="btn-sm danger" onclick="deleteCategory(${c.id},'${c.name.replace(/'/g,"\\'")}')">Delete</button></td>
+            </tr>`).join('');
+        }
+        function toggleAddCategory(){const f=document.getElementById('addCategoryForm');f.style.display=f.style.display==='none'?'block':'none';if(f.style.display==='none'){document.getElementById('catForm').reset();document.querySelector('#catForm [name=edit_id]').value='';document.getElementById('catFormTitle').textContent='Add New Category';}}
+        function editCategory(id){const c=allCategories.find(x=>x.id===id);if(!c)return;document.getElementById('addCategoryForm').style.display='block';document.getElementById('catFormTitle').textContent='Edit: '+c.name;const f=document.getElementById('catForm');f.edit_id.value=id;f.name.value=c.name;f.slug.value=c.slug;f.description.value=c.description||'';}
+        async function saveCategory(e){e.preventDefault();const f=e.target;const data={name:f.name.value,slug:f.slug.value,description:f.description.value};const editId=f.edit_id.value;const url=editId?`/api/admin/categories/${editId}`:'/api/admin/categories';const method=editId?'PUT':'POST';const res=await fetch(url,{method,credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(res.ok){showToast(editId?'Category updated!':'Category added! 🏷️');toggleAddCategory();loadCategories();}else{const d=await res.json();showToast(d.error||'Failed','error');}}
+        async function deleteCategory(id,name){if(!confirm(`Delete category "${name}"?`))return;const res=await fetch(`/api/admin/categories/${id}`,{method:'DELETE',credentials:'include'});if(res.ok){showToast('Category deleted');loadCategories();}else{const d=await res.json();showToast(d.error||'Cannot delete','error');}}
+
+        // ========== ORDERS ==========
+        async function loadOrders(){const res=await fetch('/api/admin/orders',{credentials:'include'});allOrders=await res.json();renderOrders(allOrders);}
+        function renderOrders(list){
+            document.getElementById('ordersBody').innerHTML=list.length===0?'<tr><td colspan="8" style="text-align:center">No orders</td></tr>':
+            list.map(o=>`<tr>
+            <td><strong>#${o.id}</strong></td>
+            <td>${o.username||o.shipping_name||'Guest'}</td>
+            <td>${o.items?o.items.map(i=>`<small>${i.name} x${i.quantity}</small>`).join('<br>'):'—'}</td>
+            <td><strong>₹${o.total_amount.toFixed(2)}</strong></td>
+            <td>${o.coupon_code?`<span style="color:var(--accent)">${o.coupon_code} (-₹${o.discount_amount.toFixed(0)})</span>`:'—'}</td>
+            <td><span class="s-badge s-${o.status}">${o.status}</span></td>
+            <td>${new Date(o.created_at).toLocaleDateString()}</td>
+            <td>
+                <button class="btn-sm info" onclick="viewOrderDetail(${o.id})">View</button>
+                <select class="status-select" onchange="updateOrderStatus(${o.id},this.value)" style="margin-left:4px">
+                ${['pending','confirmed','shipped','delivered','cancelled'].map(s=>`<option ${s===o.status?'selected':''} value="${s}">${s.charAt(0).toUpperCase()+s.slice(1)}</option>`).join('')}
+                </select>
+            </td></tr>`).join('');
+        }
+        function filterOrders(){const q=document.getElementById('searchOrders').value.toLowerCase();renderOrders(allOrders.filter(o=>('#'+o.id).includes(q)||(o.username||'').toLowerCase().includes(q)));}
+        async function updateOrderStatus(id,status){const res=await fetch(`/api/admin/orders/${id}`,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({status})});if(res.ok)showToast(`Order #${id} → ${status} ✓`);}
+        async function viewOrderDetail(id){
+            const res=await fetch(`/api/admin/orders/${id}`,{credentials:'include'});
+            if(!res.ok){showToast('Failed to load order','error');return;}
+            const o=await res.json();
+            document.getElementById('orderModalTitle').textContent='Order #'+o.id;
+            document.getElementById('orderModalBody').innerHTML=`
+            <div class="order-detail-grid">
+                <div><div class="label">Customer</div><div class="val">${o.username||o.shipping_name||'Guest'}</div></div>
+                <div><div class="label">Status</div><div class="val"><span class="s-badge s-${o.status}">${o.status}</span></div></div>
+                <div><div class="label">Date</div><div class="val">${new Date(o.created_at).toLocaleString()}</div></div>
+                <div><div class="label">Total</div><div class="val" style="color:var(--accent)">₹${o.total_amount.toFixed(2)}</div></div>
+                ${o.coupon_code?`<div><div class="label">Coupon</div><div class="val">${o.coupon_code} (-₹${o.discount_amount.toFixed(0)})</div></div>`:''}
+                ${o.shipping_name?`<div><div class="label">Ship To</div><div class="val">${o.shipping_name}</div></div>`:''}
+                ${o.shipping_email?`<div><div class="label">Email</div><div class="val">${o.shipping_email}</div></div>`:''}
+                ${o.shipping_phone?`<div><div class="label">Phone</div><div class="val">${o.shipping_phone}</div></div>`:''}
+                ${o.shipping_address?`<div style="grid-column:1/-1"><div class="label">Address</div><div class="val">${o.shipping_address}</div></div>`:''}
+            </div>
+            <h4 style="margin:1rem 0 .5rem;color:var(--text)">Items</h4>
+            <table class="admin-table"><thead><tr><th></th><th>Product</th><th>Size</th><th>Qty</th><th>Price</th><th>Subtotal</th></tr></thead><tbody>
+            ${o.items.map(i=>`<tr><td><img src="${i.image_url}" onerror="this.src='https://via.placeholder.com/40'" style="width:40px;height:40px;border-radius:4px;object-fit:cover"></td><td>${i.name}</td><td>${i.size}</td><td>${i.quantity}</td><td>₹${i.price.toFixed(2)}</td><td><strong>₹${(i.price*i.quantity).toFixed(2)}</strong></td></tr>`).join('')}
+            </tbody></table>`;
+            document.getElementById('orderModal').classList.add('open');
+        }
+        function closeOrderModal(){document.getElementById('orderModal').classList.remove('open');}
+
+        // ========== USERS ==========
+        async function loadUsers(){const res=await fetch('/api/admin/users',{credentials:'include'});allUsers=await res.json();renderUsers(allUsers);}
+        function renderUsers(list){
+            document.getElementById('usersBody').innerHTML=list.length===0?'<tr><td colspan="7" style="text-align:center">No users</td></tr>':
+            list.map(u=>`<tr>
+            <td>${u.id}</td><td><strong>${u.username}</strong></td><td>${u.email||'—'}</td><td>${u.full_name||'—'}</td>
+            <td><span class="s-badge s-${u.role==='admin'?'delivered':'confirmed'}">${u.role}</span></td>
+            <td>${new Date(u.created_at).toLocaleDateString()}</td>
+            <td>
+                ${u.role!=='admin'?`<button class="btn-sm success" onclick="changeRole(${u.id},'admin','${u.username}')">Make Admin</button> <button class="btn-sm danger" onclick="deleteUser(${u.id},'${u.username}')">Delete</button>`:`<button class="btn-sm" onclick="changeRole(${u.id},'customer','${u.username}')">Demote</button>`}
+            </td></tr>`).join('');
+        }
+        function filterUsers(){const q=document.getElementById('searchUsers').value.toLowerCase();renderUsers(allUsers.filter(u=>u.username.toLowerCase().includes(q)||(u.email||'').toLowerCase().includes(q)||(u.full_name||'').toLowerCase().includes(q)));}
+        async function changeRole(id,role,name){if(!confirm(`Change "${name}" role to ${role}?`))return;const res=await fetch(`/api/admin/users/${id}/role`,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({role})});if(res.ok){showToast(`${name} is now ${role}`);loadUsers();}else{const d=await res.json();showToast(d.error||'Failed','error');}}
+        async function deleteUser(id,name){if(!confirm(`Delete user "${name}"? Their reviews and wishlist will also be removed.`))return;const res=await fetch(`/api/admin/users/${id}`,{method:'DELETE',credentials:'include'});if(res.ok){showToast('User deleted');loadUsers();}}
+
+        // ========== COUPONS ==========
+        async function loadCoupons(){const res=await fetch('/api/admin/coupons',{credentials:'include'});allCoupons=await res.json();renderCoupons(allCoupons);}
+        function renderCoupons(list){
+            document.getElementById('couponsBody').innerHTML=list.length===0?'<tr><td colspan="8" style="text-align:center">No coupons</td></tr>':
+            list.map(c=>`<tr>
+            <td><strong style="color:var(--accent);letter-spacing:1px">${c.code}</strong></td>
+            <td>${c.discount_percent}%</td><td>₹${c.min_order||0}</td><td>${c.max_uses||'∞'}</td><td>${c.used_count||0}</td><td>${c.expires_at||'Never'}</td>
+            <td><label class="toggle-switch"><input type="checkbox" ${c.active?'checked':''} onchange="toggleCoupon(${c.id},this.checked)"><span class="toggle-slider"></span></label></td>
+            <td><button class="btn-sm danger" onclick="deleteCoupon(${c.id},'${c.code}')">Delete</button></td>
+            </tr>`).join('');
+        }
+        function toggleAddCoupon(){const f=document.getElementById('addCouponForm');f.style.display=f.style.display==='none'?'block':'none';}
+        async function saveCoupon(e){e.preventDefault();const f=e.target;const data={code:f.code.value,discount_percent:parseFloat(f.discount_percent.value),min_order:parseFloat(f.min_order.value)||0,max_uses:parseInt(f.max_uses.value)||100,expires_at:f.expires_at.value||null};const res=await fetch('/api/admin/coupons',{method:'POST',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});if(res.ok){showToast('Coupon created! 🎫');f.reset();toggleAddCoupon();loadCoupons();}else{const d=await res.json();showToast(d.error||'Failed','error');}}
+        async function toggleCoupon(id,active){await fetch(`/api/admin/coupons/${id}`,{method:'PUT',credentials:'include',headers:{'Content-Type':'application/json'},body:JSON.stringify({active:active?1:0})});showToast(active?'Coupon activated ✓':'Coupon deactivated');}
+        async function deleteCoupon(id,code){if(!confirm(`Delete coupon "${code}"?`))return;const res=await fetch(`/api/admin/coupons/${id}`,{method:'DELETE',credentials:'include'});if(res.ok){showToast('Coupon deleted');loadCoupons();}}
+
+        // ========== REVIEWS ==========
+        async function loadReviews(){const res=await fetch('/api/admin/reviews',{credentials:'include'});allReviews=await res.json();renderReviews(allReviews);}
+        function renderReviews(list){
+            document.getElementById('reviewsBody').innerHTML=list.length===0?'<tr><td colspan="6" style="text-align:center">No reviews</td></tr>':
+            list.map(r=>`<tr>
+            <td><strong>${r.username}</strong></td><td>${r.product_name}</td>
+            <td><span style="color:var(--accent)">${'★'.repeat(r.rating)}${'☆'.repeat(5-r.rating)}</span></td>
+            <td class="msg-preview" title="${(r.comment||'').replace(/"/g,'&quot;')}">${r.comment}</td>
+            <td>${new Date(r.created_at).toLocaleDateString()}</td>
+            <td><button class="btn-sm danger" onclick="deleteReview(${r.id})">Delete</button></td>
+            </tr>`).join('');
+        }
+        async function deleteReview(id){if(!confirm('Delete this review?'))return;const res=await fetch(`/api/admin/reviews/${id}`,{method:'DELETE',credentials:'include'});if(res.ok){showToast('Review deleted');loadReviews();}}
+
+        // ========== MESSAGES ==========
+        async function loadMessages(){const res=await fetch('/api/admin/messages',{credentials:'include'});allMessages=await res.json();renderMessages(allMessages);}
+        function renderMessages(list){
+            document.getElementById('messagesBody').innerHTML=list.length===0?'<tr><td colspan="7" style="text-align:center">No messages</td></tr>':
+            list.map(m=>`<tr style="${m.read_status?'':'font-weight:bold;background:rgba(196,167,71,.03)'}">
+            <td>${m.read_status?'<span style="color:#2ed573">✓</span>':'<span style="color:var(--accent)">●</span>'}</td>
+            <td>${m.name}</td><td><a href="mailto:${m.email}" style="color:var(--accent)">${m.email}</a></td><td>${m.subject}</td>
+            <td class="msg-preview"><span style="cursor:pointer" onclick="viewMessage(${m.id})" title="Click to view">${m.message||''}</span></td>
+            <td>${new Date(m.created_at).toLocaleDateString()}</td>
+            <td>
+                ${!m.read_status?`<button class="btn-sm success" onclick="markRead(${m.id})">Mark Read</button>`:''}
+                <button class="btn-sm info" onclick="viewMessage(${m.id})">View</button>
+                <button class="btn-sm danger" onclick="deleteMessage(${m.id})">Delete</button>
+            </td></tr>`).join('');
+        }
+        async function markRead(id){const res=await fetch(`/api/admin/messages/${id}/read`,{method:'PUT',credentials:'include'});if(res.ok){showToast('Marked as read ✓');loadMessages();loadDashboard();}}
+        async function deleteMessage(id){if(!confirm('Delete this message?'))return;const res=await fetch(`/api/admin/messages/${id}`,{method:'DELETE',credentials:'include'});if(res.ok){showToast('Message deleted');loadMessages();}}
+        function viewMessage(id){const m=allMessages.find(x=>x.id===id);if(!m)return;document.getElementById('msgModalBody').innerHTML=`
+            <div class="order-detail-grid">
+                <div><div class="label">From</div><div class="val">${m.name}</div></div>
+                <div><div class="label">Email</div><div class="val"><a href="mailto:${m.email}" style="color:var(--accent)">${m.email}</a></div></div>
+                <div><div class="label">Subject</div><div class="val">${m.subject}</div></div>
+                <div><div class="label">Date</div><div class="val">${new Date(m.created_at).toLocaleString()}</div></div>
+            </div>
+            <div style="margin-top:1rem;padding:1rem;background:var(--bg);border-radius:8px;border:1px solid var(--border);line-height:1.6">${m.message}</div>
+            ${!m.read_status?`<button class="btn-sm success" style="margin-top:1rem" onclick="markRead(${m.id});closeMsgModal()">Mark as Read</button>`:''}`;
+            document.getElementById('msgModal').classList.add('open');
+            if(!m.read_status)markRead(m.id);
+        }
+        function closeMsgModal(){document.getElementById('msgModal').classList.remove('open');}
+
+        // ========== INIT ==========
+        document.addEventListener('DOMContentLoaded',loadDashboard);
+    </script>
+</body>
+</html>

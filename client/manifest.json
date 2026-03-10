@@ -1,0 +1,22 @@
+{
+    "name": "Eleganza - Premium Formal Wear",
+    "short_name": "Eleganza",
+    "description": "Premium formal wear for men and women. Suits, gowns, accessories.",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#1a1a2e",
+    "theme_color": "#c4a747",
+    "orientation": "portrait-primary",
+    "icons": [
+        {
+            "src": "https://via.placeholder.com/192x192/1a1a2e/c4a747?text=E",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "https://via.placeholder.com/512x512/1a1a2e/c4a747?text=E",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}

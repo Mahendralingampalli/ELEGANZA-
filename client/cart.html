@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Eleganza</title>
+    <meta name="description" content="Review your shopping cart at Eleganza Formal Wear.">
+    <meta name="theme-color" content="#0f0f1a">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Payment Modal Styles */
+        .payment-modal-content {
+            max-width: 450px;
+            background: #fff;
+            padding: 0;
+            overflow: hidden;
+            border-radius: 12px;
+        }
+
+        .payment-header {
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            padding: 20px;
+            color: #fff;
+            text-align: center;
+        }
+
+        .payment-logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            letter-spacing: 2px;
+            color: #c4a747;
+            margin-bottom: 5px;
+        }
+
+        .payment-secure {
+            font-size: 0.8rem;
+            color: #aaa;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+        }
+
+        .payment-body {
+            padding: 25px;
+        }
+
+        .card-preview {
+            background: linear-gradient(135deg, #c4a747, #b8952e);
+            border-radius: 10px;
+            padding: 20px;
+            color: #fff;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(196, 167, 71, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-preview::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            right: -50px;
+            width: 150px;
+            height: 150px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+        }
+
+        .card-chip {
+            width: 40px;
+            height: 30px;
+            background: linear-gradient(135deg, #e0e0e0, #c0c0c0);
+            border-radius: 5px;
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .card-chip::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #999;
+        }
+
+        .card-preview-number {
+            font-size: 1.2rem;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+            font-family: monospace;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-preview-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .payment-form-group {
+            margin-bottom: 15px;
+        }
+
+        .payment-form-group label {
+            display: block;
+            font-size: 0.85rem;
+            color: #555;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
+        .payment-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        .payment-input:focus {
+            border-color: #c4a747;
+            outline: none;
+        }
+
+        .payment-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 14px;
+            background: #1a1a2e;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .pay-btn:hover {
+            background: #2a2a40;
+        }
+
+        .pay-btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .pay-spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-top-color: #fff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            display: none;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Dark Mode Adjustments */
+        body.dark-mode .payment-modal-content {
+            background: #1e1e2e;
+        }
+
+        body.dark-mode .payment-input {
+            background: #2a2a3a;
+            border-color: #333;
+            color: #eee;
+        }
+
+        body.dark-mode .payment-form-group label {
+            color: #aaa;
+        }
+    </style>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ELEGANZA</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li class="auth-logged-out"><span class="nav-btn" onclick="showLoginModal()">Login</span></li>
+                <li class="auth-logged-in" style="display:none"><a href="orders.html">Orders</a></li>
+                <li class="auth-logged-in" style="display:none"><span class="nav-btn"
+                        onclick="handleLogout()">Logout</span></li>
+                <li><a href="cart.html" class="cart-icon">Cart <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="margin-top:2rem">
+        <div class="breadcrumb"><a href="/">Home</a><span class="separator">›</span><span>Shopping Cart</span></div>
+        <h2 class="section-title">Shopping Cart</h2>
+        <div id="cart-content"></div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ELEGANZA</h3>
+                <p>Premium Formal Wear Since 2024</p>
+            </div>
+            <p class="footer-copy">&copy; 2026 Eleganza Formal Wear. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal" onclick="if(event.target===this)this.classList.remove('active')">
+        <div class="modal-content payment-modal-content">
+            <button class="modal-close"
+                onclick="document.getElementById('payment-modal').classList.remove('active')">✕</button>
+            <div class="payment-header">
+                <div class="payment-logo">SecurePay</div>
+                <div class="payment-secure">🔒 256-bit SSL Encrypted Payment</div>
+            </div>
+            <div class="payment-body">
+                <div class="card-preview">
+                    <div class="card-chip"></div>
+                    <div class="card-preview-number" id="displayCardNum">•••• •••• •••• ••••</div>
+                    <div class="card-preview-info">
+                        <span id="displayCardName">YOUR NAME</span>
+                        <span id="displayCardExp">MM/YY</span>
+                    </div>
+                </div>
+                <form onsubmit="processPayment(event)">
+                    <div class="payment-form-group">
+                        <label>Card Number</label>
+                        <input type="text" id="cardNum" class="payment-input" placeholder="0000 0000 0000 0000"
+                            maxlength="19" oninput="formatCardNumber(this)" required>
+                    </div>
+                    <div class="payment-form-group">
+                        <label>Cardholder Name</label>
+                        <input type="text" class="payment-input" placeholder="Enter name as on card"
+                            oninput="updateCardName(this)" required>
+                    </div>
+                    <div class="payment-row">
+                        <div class="payment-form-group" style="flex:1">
+                            <label>Expiry Date</label>
+                            <input type="text" class="payment-input" placeholder="MM/YY" maxlength="5"
+                                oninput="updateCardExpiry(this)" required>
+                        </div>
+                        <div class="payment-form-group" style="flex:1">
+                            <label>CVC</label>
+                            <input type="password" class="payment-input" placeholder="123" maxlength="3" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="pay-btn" id="payBtn">
+                        <div class="pay-spinner" id="paySpinner"></div>
+                        <span id="payBtnText">Pay <span id="payAmount">₹0.00</span></span>
+                    </button>
+                    <div style="text-align:center;margin-top:15px;font-size:0.75rem;color:#999">
+                        <p>Powered by SecurePay Gateway</p>
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" height="20"
+                            style="display:inline-block;opacity:0.5;margin:0 5px">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" height="20"
+                            style="display:inline-block;opacity:0.5;margin:0 5px">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal" onclick="if(event.target===this)closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="login-form-section">
+                <h2 class="modal-title">Welcome Back</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group"><label>Username or Email</label><input name="username" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required>
+                    </div>
+                    <button type="submit" class="form-submit" style="width:100%">Login</button>
+                </form>
+                <p class="modal-switch">Don't have an account? <a onclick="showRegisterModal()">Sign Up</a></p>
+            </div>
+            <div id="register-form-section" style="display:none">
+                <h2 class="modal-title">Create Account</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group"><label>Full Name</label><input name="full_name" required></div>
+                    <div class="form-group"><label>Username</label><input name="username" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required
+                            minlength="4"></div>
+                    <div class="form-group"><label>Confirm Password</label><input type="password"
+                            name="confirm_password" required></div>
+                    <button type="submit" class="form-submit" style="width:100%">Create Account</button>
+                </form>
+                <p class="modal-switch">Already have an account? <a onclick="showLoginModal()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let discount = 0;
+        let couponCode = '';
+
+        function renderCart() {
+            const cart = getCart();
+            const container = document.getElementById('cart-content');
+
+            if (cart.length === 0) {
+                container.innerHTML = `<div class="empty-state">
+                <div class="empty-icon">🛒</div>
+                <h2>Your Cart is Empty</h2>
+                <p>Explore our collection and add something elegant!</p>
+                <a href="shop.html" class="cta-button" style="display:inline-block;margin-top:1rem;text-decoration:none">Shop Now</a>
+            </div>`;
+                return;
+            }
+
+            const subtotal = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+            const finalTotal = subtotal - discount;
+
+            let html = `<table class="cart-table">
+            <thead><tr><th>Product</th><th>Item</th><th>Size</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr></thead><tbody>`;
+
+            cart.forEach(item => {
+                html += `<tr>
+                <td><img src="${item.image}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/80'"></td>
+                <td><strong>${item.name}</strong></td>
+                <td>${item.size || 'M'}</td>
+                <td>₹${item.price.toFixed(2)}</td>
+                <td><div class="cart-qty">
+                    <button onclick="updateQuantity(${item.id}, '${item.size}', ${item.quantity - 1})">−</button>
+                    <span>${item.quantity}</span>
+                    <button onclick="updateQuantity(${item.id}, '${item.size}', ${item.quantity + 1})">+</button>
+                </div></td>
+                <td><strong>₹${(item.price * item.quantity).toFixed(2)}</strong></td>
+                <td><button class="cart-remove" onclick="removeFromCart(${item.id}, '${item.size}')">✕</button></td>
+            </tr>`;
+            });
+
+            html += `</tbody></table>`;
+
+            html += `<div class="coupon-section">
+            <input type="text" id="couponInput" placeholder="Coupon Code" value="${couponCode}">
+            <button onclick="applyCoupon()">Apply</button>
+        </div>`;
+
+            if (discount > 0) {
+                html += `<p class="discount-info">🎫 Coupon applied! You save ₹${discount.toFixed(2)}</p>`;
+            }
+
+            html += `<div class="cart-total">Subtotal: ₹${subtotal.toFixed(2)}</div>`;
+            if (discount > 0) html += `<div class="cart-total" style="color:var(--accent)">Total: ₹${finalTotal.toFixed(2)}</div>`;
+
+            html += `<div class="checkout-form"><h3>Shipping Details</h3>
+            <form id="checkoutForm" onsubmit="initiateCheckout(event)">
+                <div class="form-group"><label>Full Name</label><input name="name" required></div>
+                <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                <div class="form-group"><label>Phone</label><input name="phone" required></div>
+                <div class="form-group"><label>Address</label><textarea name="address" required></textarea></div>
+                <button type="submit" class="form-submit" style="width:100%">Proceed to Payment — ₹${finalTotal.toFixed(2)}</button>
+            </form>
+        </div>`;
+
+            container.innerHTML = html;
+        }
+
+        async function applyCoupon() {
+            const code = document.getElementById('couponInput').value.trim().toUpperCase();
+            if (!code) { showToast('Please enter a coupon code', 'warning'); return; }
+
+            const cart = getCart();
+            const subtotal = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+
+            const res = await fetch(`${API}/coupons/validate`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ code, cart_total: subtotal })
+            });
+            const data = await res.json();
+            if (data.valid) {
+                discount = data.discount_amount;
+                couponCode = code;
+                showToast(`Coupon applied! ${data.discount_percent}% off — Save ₹${discount.toFixed(2)}! 🎉`);
+                renderCart();
+            } else {
+                showToast(data.error, 'error');
+            }
+        }
+
+        let checkoutFormData = null;
+
+        function initiateCheckout(e) {
+            e.preventDefault();
+            const form = e.target;
+            // Store form data to use after payment success
+            checkoutFormData = {
+                name: form.name.value,
+                email: form.email.value,
+                phone: form.phone.value,
+                address: form.address.value
+            };
+
+            // Update modal amount
+            const cart = getCart();
+            const subtotal = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+            const total = subtotal - discount;
+            document.getElementById('payAmount').textContent = `₹${total.toFixed(2)}`;
+
+            // Show payment modal
+            document.getElementById('payment-modal').classList.add('active');
+        }
+
+        function formatCardNumber(input) {
+            let val = input.value.replace(/\D/g, '');
+            val = val.substring(0, 16);
+            let formatted = val.match(/.{1,4}/g)?.join(' ') || val;
+            input.value = formatted;
+            document.getElementById('displayCardNum').textContent = formatted || '•••• •••• •••• ••••';
+        }
+
+        function updateCardName(input) {
+            document.getElementById('displayCardName').textContent = input.value || 'YOUR NAME';
+        }
+
+        function updateCardExpiry(input) {
+            let val = input.value.replace(/\D/g, '');
+            if (val.length > 2) val = val.substring(0, 2) + '/' + val.substring(2, 4);
+            input.value = val;
+            document.getElementById('displayCardExp').textContent = val || 'MM/YY';
+        }
+
+        function processPayment(e) {
+            e.preventDefault();
+            const btn = document.getElementById('payBtn');
+            const spinner = document.getElementById('paySpinner');
+            const btnText = document.getElementById('payBtnText');
+
+            // Validate basic inputs
+            const cardNum = document.getElementById('cardNum').value.replace(/\s/g, '');
+            if (cardNum.length < 16) { showToast('Invalid card number', 'error'); return; }
+
+            // Loading state
+            btn.disabled = true;
+            spinner.style.display = 'block';
+            btnText.textContent = 'Processing...';
+
+            // Simulate API delay
+            setTimeout(() => {
+                // Success
+                spinner.style.display = 'none';
+                btnText.textContent = 'Success!';
+                showToast('Payment successful!', 'success');
+
+                setTimeout(() => {
+                    document.getElementById('payment-modal').classList.remove('active');
+                    submitOrder();
+                }, 1000);
+            }, 2000);
+        }
+
+        async function submitOrder() {
+            const cart = getCart();
+            const res = await fetch(`${API}/checkout`, {
+                method: 'POST', credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    items: cart,
+                    coupon_code: couponCode,
+                    shipping: checkoutFormData
+                })
+            });
+            const data = await res.json();
+            if (res.ok) {
+                localStorage.removeItem('eleganza_cart');
+                updateCartCount();
+                discount = 0; couponCode = '';
+                document.getElementById('cart-content').innerHTML = `<div class="empty-state">
+                <div class="empty-icon">🎉</div>
+                <h2>Order Placed Successfully!</h2>
+                <p>Order #${data.order_id} — Total: ₹${data.total.toFixed(2)}${data.discount > 0 ? ` (Saved ₹${data.discount.toFixed(2)})` : ''}</p>
+                <p>You will receive a confirmation email shortly.</p>
+                <a href="shop.html" class="cta-button" style="display:inline-block;margin-top:1rem;text-decoration:none">Continue Shopping</a>
+            </div>`;
+                showToast('Order confirmed! Check your email. 📧');
+            } else {
+                showToast(data.error, 'error');
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', renderCart);
+    </script>
+</body>
+
+</html>

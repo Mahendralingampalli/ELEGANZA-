@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Eleganza - Premium formal wear for men and women. Suits, gowns, accessories for every elegant occasion.">
+    <meta name="keywords" content="formal wear, suits, tuxedos, gowns, dresses, premium clothing, eleganza">
+    <meta name="author" content="Eleganza Formal Wear">
+    <meta name="theme-color" content="#0f0f1a">
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Eleganza | Premium Formal Wear">
+    <meta property="og:description"
+        content="Discover our exclusive collection of premium formal wear for every occasion.">
+    <meta property="og:image"
+        content="https://images.pexels.com/photos/1342609/pexels-photo-1342609.jpeg?auto=compress&cs=tinysrgb&w=1200">
+    <title>Eleganza | Premium Formal Wear</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <!-- Structured data for SEO -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ClothingStore",
+        "name": "Eleganza Formal Wear",
+        "description": "Premium formal wear for men and women",
+        "url": "/",
+        "priceRange": "₹₹₹"
+    }
+    </script>
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ELEGANZA</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="shop.html?category=men-formal">Men</a></li>
+                <li><a href="shop.html?category=women-formal">Women</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="auth-logged-out"><span class="nav-btn" onclick="showLoginModal()">Login</span></li>
+                <li class="auth-logged-in" style="display:none"><a href="wishlist.html">♡</a></li>
+                <li class="auth-logged-in" style="display:none"><a href="orders.html">Orders</a></li>
+                <li class="auth-admin" style="display:none"><a href="admin.html">Admin</a></li>
+                <li class="auth-logged-in" style="display:none"><span class="nav-btn"
+                        onclick="handleLogout()">Logout</span></li>
+                <li><a href="cart.html" class="cart-icon">Cart <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="heroSection">
+        <div class="hero-slide active"
+            style="background-image: url('https://images.pexels.com/photos/1342609/pexels-photo-1342609.jpeg?auto=compress&cs=tinysrgb&w=1920')">
+        </div>
+        <div class="hero-slide"
+            style="background-image: url('https://images.pexels.com/photos/1300550/pexels-photo-1300550.jpeg?auto=compress&cs=tinysrgb&w=1920')">
+        </div>
+        <div class="hero-slide"
+            style="background-image: url('https://images.pexels.com/photos/985635/pexels-photo-985635.jpeg?auto=compress&cs=tinysrgb&w=1920')">
+        </div>
+        <div class="hero-slide"
+            style="background-image: url('https://images.pexels.com/photos/2955375/pexels-photo-2955375.jpeg?auto=compress&cs=tinysrgb&w=1920')">
+        </div>
+        <div class="hero-slide"
+            style="background-image: url('https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=1920')">
+        </div>
+        <div class="hero-slide"
+            style="background-image: url('https://images.pexels.com/photos/1536619/pexels-photo-1536619.jpeg?auto=compress&cs=tinysrgb&w=1920')">
+        </div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <div class="hero-label" id="heroLabel">— PREMIUM FORMAL WEAR —</div>
+            <h1 id="heroTitle">Redefine Elegance</h1>
+            <p id="heroDesc">Discover our exclusive collection of premium formal wear for every occasion.</p>
+            <button class="cta-button" onclick="window.location.href='shop.html'">Shop Now</button>
+        </div>
+        <div class="hero-progress">
+            <div class="hero-progress-bar" id="heroProgressBar"></div>
+        </div>
+        <div class="hero-indicators" id="heroIndicators"></div>
+        <div class="hero-sound-wave"><span></span><span></span><span></span><span></span><span></span></div>
+    </section>
+
+    <section class="category-showcase">
+        <a href="shop.html?category=men-formal" class="category-card">
+            <img loading="lazy"
+                src="https://images.pexels.com/photos/1342609/pexels-photo-1342609.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="Men's Formal Wear">
+            <div class="category-overlay">
+                <h3>Men's Collection</h3>
+                <p>Suits, Tuxedos & Accessories</p>
+            </div>
+        </a>
+        <a href="shop.html?category=women-formal" class="category-card">
+            <img loading="lazy"
+                src="https://images.pexels.com/photos/985635/pexels-photo-985635.jpeg?auto=compress&cs=tinysrgb&w=800"
+                alt="Women's Formal Wear">
+            <div class="category-overlay">
+                <h3>Women's Collection</h3>
+                <p>Gowns, Dresses & Accessories</p>
+            </div>
+        </a>
+    </section>
+
+    <main class="container">
+        <h2 class="section-title">Featured Collections</h2>
+        <div id="products-container" class="products-grid">
+            <div class="loading">Loading products...</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ELEGANZA</h3>
+                <p>Premium Formal Wear Since 2024</p>
+            </div>
+            <div class="footer-links">
+                <a href="shop.html?category=men-formal">Men</a><a href="shop.html?category=women-formal">Women</a>
+                <a href="about.html">About</a><a href="contact.html">Contact</a><a href="cart.html">Cart</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Eleganza Formal Wear. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top -->
+    <button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"
+        style="position:fixed;bottom:30px;right:30px;width:50px;height:50px;border-radius:50%;background:var(--accent);color:var(--primary);border:none;font-size:1.3rem;cursor:pointer;opacity:0;visibility:hidden;transition:all .3s;z-index:999;box-shadow:0 4px 15px rgba(196,167,71,.3)">↑</button>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal" onclick="if(event.target===this)closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="login-form-section">
+                <h2 class="modal-title">Welcome Back</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group"><label>Username or Email</label><input name="username" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required>
+                    </div>
+                    <button type="submit" class="form-submit" style="width:100%">Login</button>
+                </form>
+                <p class="modal-switch">Don't have an account? <a onclick="showRegisterModal()">Sign Up</a></p>
+            </div>
+            <div id="register-form-section" style="display:none">
+                <h2 class="modal-title">Create Account</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group"><label>Full Name</label><input name="full_name" required></div>
+                    <div class="form-group"><label>Username</label><input name="username" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required
+                            minlength="4"></div>
+                    <div class="form-group"><label>Confirm Password</label><input type="password"
+                            name="confirm_password" required></div>
+                    <button type="submit" class="form-submit" style="width:100%">Create Account</button>
+                </form>
+                <p class="modal-switch">Already have an account? <a onclick="showLoginModal()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Hero Slideshow
+        (function () {
+            const slides = document.querySelectorAll('.hero-slide');
+            const progressBar = document.getElementById('heroProgressBar');
+            const indicatorsBox = document.getElementById('heroIndicators');
+            const heroLabel = document.getElementById('heroLabel');
+            const heroTitle = document.getElementById('heroTitle');
+            const heroDesc = document.getElementById('heroDesc');
+            const slideData = [
+                { label: '— PREMIUM FORMAL WEAR —', title: 'Redefine Elegance', desc: 'Discover our exclusive collection of premium formal wear for every occasion.' },
+                { label: '— FOR HIM —', title: 'Crafted for Gentlemen', desc: 'Premium suits and tuxedos tailored to perfection.' },
+                { label: '— FOR HER —', title: 'Timeless Grace', desc: 'Elegant gowns and dresses for every special moment.' },
+                { label: '— THE DETAILS —', title: 'Expert Tailoring', desc: 'Hand-stitched lapels, Italian wool, and satin finishes.' },
+                { label: '— THE STYLE —', title: 'Modern Classics', desc: 'Where tradition meets contemporary sophistication.' },
+                { label: '— THE COLLECTION —', title: 'Dress to Impress', desc: '40+ curated pieces for men and women.' }
+            ];
+            let current = 0; const DURATION = 4000;
+            slides.forEach((_, i) => { const d = document.createElement('span'); d.className = 'hero-dot' + (i === 0 ? ' active' : ''); d.onclick = () => goToSlide(i); indicatorsBox.appendChild(d); });
+            const dots = document.querySelectorAll('.hero-dot');
+            function goToSlide(i) {
+                heroLabel.style.opacity = heroTitle.style.opacity = heroDesc.style.opacity = '0';
+                heroLabel.style.transform = 'translateY(10px)'; heroTitle.style.transform = 'translateY(20px)'; heroDesc.style.transform = 'translateY(10px)';
+                slides.forEach(s => s.classList.remove('active')); dots.forEach(d => d.classList.remove('active'));
+                current = i; slides[current].classList.add('active'); dots[current].classList.add('active');
+                progressBar.style.transition = 'none'; progressBar.style.width = '0%';
+                requestAnimationFrame(() => { requestAnimationFrame(() => { progressBar.style.transition = `width ${DURATION}ms linear`; progressBar.style.width = '100%'; }); });
+                setTimeout(() => {
+                    heroLabel.textContent = slideData[current].label; heroTitle.textContent = slideData[current].title; heroDesc.textContent = slideData[current].desc;
+                    heroLabel.style.opacity = heroTitle.style.opacity = heroDesc.style.opacity = '1';
+                    heroLabel.style.transform = heroTitle.style.transform = heroDesc.style.transform = 'translateY(0)';
+                }, 400);
+            }
+            progressBar.style.transition = `width ${DURATION}ms linear`; progressBar.style.width = '100%';
+            setInterval(() => goToSlide((current + 1) % slides.length), DURATION);
+        })();
+
+        // Scroll to top button
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('scrollTopBtn');
+            if (window.scrollY > 400) { btn.style.opacity = '1'; btn.style.visibility = 'visible'; }
+            else { btn.style.opacity = '0'; btn.style.visibility = 'hidden'; }
+        });
+    </script>
+</body>
+
+</html>

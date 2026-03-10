@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product | Eleganza</title>
+    <meta name="description" content="View product details, reviews, and size options at Eleganza Formal Wear.">
+    <meta name="theme-color" content="#0f0f1a">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ELEGANZA</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="shop.html?category=men-formal">Men</a></li>
+                <li><a href="shop.html?category=women-formal">Women</a></li>
+                <li class="auth-logged-out"><span class="nav-btn" onclick="showLoginModal()">Login</span></li>
+                <li class="auth-logged-in" style="display:none"><a href="wishlist.html">♡</a></li>
+                <li class="auth-logged-in" style="display:none"><a href="orders.html">Orders</a></li>
+                <li class="auth-logged-in" style="display:none"><span class="nav-btn"
+                        onclick="handleLogout()">Logout</span></li>
+                <li><a href="cart.html" class="cart-icon">Cart <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="margin-top:2rem">
+        <div class="breadcrumb" id="breadcrumb">
+            <a href="/">Home</a><span class="separator">›</span><a href="shop.html">Shop</a><span
+                class="separator">›</span><span>Loading...</span>
+        </div>
+        <div id="product-detail"></div>
+        <div id="reviews-section"></div>
+        <div id="related-section"></div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ELEGANZA</h3>
+                <p>Premium Formal Wear Since 2024</p>
+            </div>
+            <p class="footer-copy">&copy; 2026 Eleganza Formal Wear. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal" onclick="if(event.target===this)closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="login-form-section">
+                <h2 class="modal-title">Welcome Back</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group"><label>Username or Email</label><input name="username" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required>
+                    </div>
+                    <button type="submit" class="form-submit" style="width:100%">Login</button>
+                </form>
+                <p class="modal-switch">Don't have an account? <a onclick="showRegisterModal()">Sign Up</a></p>
+            </div>
+            <div id="register-form-section" style="display:none">
+                <h2 class="modal-title">Create Account</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group"><label>Full Name</label><input name="full_name" required></div>
+                    <div class="form-group"><label>Username</label><input name="username" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required
+                            minlength="4"></div>
+                    <div class="form-group"><label>Confirm Password</label><input type="password"
+                            name="confirm_password" required></div>
+                    <button type="submit" class="form-submit" style="width:100%">Create Account</button>
+                </form>
+                <p class="modal-switch">Already have an account? <a onclick="showLoginModal()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Size Guide Modal -->
+    <div class="modal" id="size-modal" onclick="if(event.target===this)closeModal()">
+        <div class="modal-content" style="max-width:600px">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <h2 class="modal-title">Size Guide</h2>
+            <table class="size-chart">
+                <tr>
+                    <th>Size</th>
+                    <th>Chest (in)</th>
+                    <th>Waist (in)</th>
+                    <th>Hips (in)</th>
+                </tr>
+                <tr>
+                    <td>XS</td>
+                    <td>34-36</td>
+                    <td>28-30</td>
+                    <td>34-36</td>
+                </tr>
+                <tr>
+                    <td>S</td>
+                    <td>36-38</td>
+                    <td>30-32</td>
+                    <td>36-38</td>
+                </tr>
+                <tr>
+                    <td>M</td>
+                    <td>38-40</td>
+                    <td>32-34</td>
+                    <td>38-40</td>
+                </tr>
+                <tr>
+                    <td>L</td>
+                    <td>40-42</td>
+                    <td>34-36</td>
+                    <td>40-42</td>
+                </tr>
+                <tr>
+                    <td>XL</td>
+                    <td>42-44</td>
+                    <td>36-38</td>
+                    <td>42-44</td>
+                </tr>
+                <tr>
+                    <td>XXL</td>
+                    <td>44-46</td>
+                    <td>38-40</td>
+                    <td>44-46</td>
+                </tr>
+            </table>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let product = null;
+        let selectedSize = '';
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const pid = new URLSearchParams(window.location.search).get('id');
+            if (pid) loadProduct(pid);
+        });
+
+        async function loadProduct(id) {
+            const res = await fetch(`${API}/products/${id}`, { credentials: 'include' });
+            product = await res.json();
+            if (product.error) { document.getElementById('product-detail').innerHTML = '<div class="empty-state"><div class="empty-icon">😕</div><h2>Product Not Found</h2></div>'; return; }
+
+            document.title = `${product.name} | Eleganza`;
+            const sizes = product.sizes.split(',');
+            selectedSize = sizes[Math.floor(sizes.length / 2)];
+
+            const stars = '★'.repeat(Math.round(product.avg_rating)) + '☆'.repeat(5 - Math.round(product.avg_rating));
+            const stockClass = product.stock <= 5 ? 'low' : 'in';
+            const stockText = product.stock <= 5 ? `Only ${product.stock} left — order soon!` : `In Stock (${product.stock} available)`;
+
+            document.getElementById('breadcrumb').innerHTML = `
+            <a href="/">Home</a><span class="separator">›</span>
+            <a href="shop.html?category=${product.category_slug}">${product.category_name}</a><span class="separator">›</span>
+            <span>${product.name}</span>`;
+
+            document.getElementById('product-detail').innerHTML = `
+        <div class="product-detail">
+            <div class="detail-image-wrap">
+                <img src="${product.image_url}" alt="${product.name}" class="detail-image" id="mainImage"
+                     onerror="this.src='https://via.placeholder.com/600x800?text=Image+Unavailable'">
+            </div>
+            <div class="detail-info">
+                <div class="breadcrumb" style="margin-bottom:0.5rem"><span style="color:var(--accent)">${product.category_name}</span></div>
+                <h1>${product.name}</h1>
+                <div style="margin-bottom:1rem"><span class="stars" style="font-size:1.1rem">${stars}</span> <span class="review-count">(${product.review_count} reviews)</span></div>
+                <p class="detail-price">₹${product.price.toFixed(2)}</p>
+                <p class="detail-stock ${stockClass}">${stockText}</p>
+                <p class="detail-desc">${product.description}</p>
+
+                <div class="size-selector">
+                    <label>Select Size <a href="#" onclick="event.preventDefault();document.getElementById('size-modal').classList.add('active')" style="color:var(--accent);font-weight:normal;font-size:0.8rem;letter-spacing:0">📏 Size Guide</a></label>
+                    <div class="size-options">
+                        ${sizes.map(s => `<button type="button" class="size-btn ${s.trim() === selectedSize ? 'active' : ''}" onclick="selectSize('${s.trim()}', this)">${s.trim()}</button>`).join('')}
+                    </div>
+                </div>
+
+                <div class="detail-actions">
+                    <button class="btn-primary" onclick="addToCart(${product.id}, '${product.name.replace(/'/g, "\\'")}', ${product.price}, '${product.image_url}', selectedSize)">Add to Cart</button>
+                    <button class="btn-outline" onclick="toggleWishlist(${product.id})" title="${product.in_wishlist ? 'Remove from Wishlist' : 'Add to Wishlist'}">${product.in_wishlist ? '❤️' : '♡'}</button>
+                </div>
+
+                <div style="background:var(--bg);border-radius:var(--radius);padding:1rem;font-size:0.85rem;color:var(--text-light)">
+                    <p>🚚 Free shipping on orders over ₹500</p>
+                    <p>🔄 30-day easy returns</p>
+                    <p>💳 Secure checkout</p>
+                </div>
+            </div>
+        </div>`;
+
+            // Image zoom
+            const wrap = document.querySelector('.detail-image-wrap');
+            const img = document.getElementById('mainImage');
+            wrap.addEventListener('mousemove', (e) => {
+                const rect = wrap.getBoundingClientRect();
+                const x = ((e.clientX - rect.left) / rect.width) * 100;
+                const y = ((e.clientY - rect.top) / rect.height) * 100;
+                img.style.transformOrigin = `${x}% ${y}%`;
+            });
+            wrap.addEventListener('mouseleave', () => { img.style.transformOrigin = 'center center'; });
+
+            renderReviews();
+            renderRelated();
+        }
+
+        function selectSize(size, btn) {
+            selectedSize = size;
+            document.querySelectorAll('.size-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        function renderReviews() {
+            const stars = n => '★'.repeat(n) + '☆'.repeat(5 - n);
+            let html = `<div class="reviews-section"><h2>Customer Reviews (${product.reviews.length})</h2>`;
+
+            if (product.reviews.length === 0) {
+                html += '<p style="color:var(--text-light)">No reviews yet. Be the first to review!</p>';
+            }
+
+            product.reviews.forEach(r => {
+                html += `<div class="review-card">
+                <div class="review-header"><span class="review-author">${r.full_name || r.username}</span><span class="review-date">${new Date(r.created_at).toLocaleDateString()}</span></div>
+                <div class="review-stars">${stars(r.rating)}</div>
+                <p class="review-text">${r.comment}</p>
+            </div>`;
+            });
+
+            html += `
+        <div class="review-form">
+            <h3>Write a Review</h3>
+            <div class="star-input" id="starInput">${[1, 2, 3, 4, 5].map(i => `<span onclick="setRating(${i})" data-val="${i}">☆</span>`).join('')}</div>
+            <div class="form-group"><textarea id="reviewComment" placeholder="Share your experience with this product..."></textarea></div>
+            <button class="form-submit" onclick="submitReview()">Submit Review</button>
+        </div></div>`;
+
+            document.getElementById('reviews-section').innerHTML = html;
+        }
+
+        let reviewRating = 0;
+        function setRating(n) {
+            reviewRating = n;
+            document.querySelectorAll('#starInput span').forEach((s, i) => { s.textContent = i < n ? '★' : '☆'; s.classList.toggle('active', i < n); });
+        }
+
+        async function submitReview() {
+            if (!currentUser) { showToast('Please login to write a review', 'info'); showLoginModal(); return; }
+            if (!reviewRating) { showToast('Please select a rating', 'warning'); return; }
+            const comment = document.getElementById('reviewComment').value.trim();
+            if (!comment) { showToast('Please write a comment', 'warning'); return; }
+
+            const res = await fetch(`${API}/reviews`, {
+                method: 'POST', credentials: 'include',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ product_id: product.id, rating: reviewRating, comment })
+            });
+            if (res.ok) {
+                showToast('Review submitted! Thank you! ⭐');
+                loadProduct(product.id);
+            } else {
+                const data = await res.json();
+                showToast(data.error || 'Failed to submit review', 'error');
+            }
+        }
+
+        function renderRelated() {
+            if (!product.related || product.related.length === 0) return;
+            let html = `<div class="related-section"><h2>You Might Also Like</h2><div class="related-grid">`;
+            product.related.forEach(r => {
+                html += `<div class="product-card" onclick="window.location.href='product.html?id=${r.id}'">
+                <div class="product-image-wrap"><img src="${r.image_url}" alt="${r.name}" class="product-image" loading="lazy"></div>
+                <div class="product-info"><h3 class="product-title">${r.name}</h3><p class="product-price">₹${r.price.toFixed(2)}</p></div>
+            </div>`;
+            });
+            html += '</div></div>';
+            document.getElementById('related-section').innerHTML = html;
+        }
+    </script>
+</body>
+
+</html>

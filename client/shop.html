@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Shop premium formal wear at Eleganza. Browse suits, tuxedos, gowns, and accessories for every occasion.">
+    <meta name="theme-color" content="#0f0f1a">
+    <title>Shop | Eleganza</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ELEGANZA</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="shop.html?category=men-formal">Men</a></li>
+                <li><a href="shop.html?category=women-formal">Women</a></li>
+                <li class="auth-logged-out"><span class="nav-btn" onclick="showLoginModal()">Login</span></li>
+                <li class="auth-logged-in" style="display:none"><a href="wishlist.html">♡</a></li>
+                <li class="auth-logged-in" style="display:none"><a href="orders.html">Orders</a></li>
+                <li class="auth-admin" style="display:none"><a href="admin.html">Admin</a></li>
+                <li class="auth-logged-in" style="display:none"><span class="nav-btn"
+                        onclick="handleLogout()">Logout</span></li>
+                <li><a href="cart.html" class="cart-icon">Cart <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-hero">
+        <h1 id="shopTitle">Our Collection</h1>
+        <p id="shopSubtitle">Explore premium formal wear for every occasion</p>
+    </div>
+
+    <main class="container">
+        <div class="breadcrumb">
+            <a href="/">Home</a><span class="separator">›</span><span id="breadcrumbCurrent">Shop</span>
+        </div>
+
+        <div class="shop-controls">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="Search products..."
+                    onkeyup="if(event.key==='Enter')searchProducts()">
+                <button onclick="searchProducts()">🔍</button>
+            </div>
+            <div class="filter-group">
+                <select class="filter-select" id="categoryFilter" onchange="applyFilters()">
+                    <option value="">All Categories</option>
+                    <option value="men-formal">Men's Formal</option>
+                    <option value="women-formal">Women's Formal</option>
+                </select>
+                <select class="filter-select" id="priceFilter" onchange="applyFilters()">
+                    <option value="">All Prices</option>
+                    <option value="0-50">Under ₹50</option>
+                    <option value="50-100">₹50 - ₹100</option>
+                    <option value="100-200">₹100 - ₹200</option>
+                    <option value="200-500">₹200+</option>
+                </select>
+                <select class="filter-select" id="sortFilter" onchange="applyFilters()">
+                    <option value="newest">Newest First</option>
+                    <option value="price-low">Price: Low to High</option>
+                    <option value="price-high">Price: High to Low</option>
+                    <option value="name">Name A-Z</option>
+                    <option value="popular">Popular</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="activeFilters" class="active-filters"></div>
+        <p id="resultCount" style="color:var(--text-light);margin-bottom:1rem;font-size:0.9rem"></p>
+        <div id="products-container" class="products-grid">
+            <div class="loading">Loading products...</div>
+        </div>
+        <div id="pagination" class="pagination"></div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ELEGANZA</h3>
+                <p>Premium Formal Wear Since 2024</p>
+            </div>
+            <div class="footer-links">
+                <a href="shop.html?category=men-formal">Men</a><a href="shop.html?category=women-formal">Women</a>
+                <a href="about.html">About</a><a href="contact.html">Contact</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Eleganza Formal Wear. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div class="modal" id="auth-modal" onclick="if(event.target===this)closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="login-form-section">
+                <h2 class="modal-title">Welcome Back</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group"><label>Username or Email</label><input name="username" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required>
+                    </div>
+                    <button type="submit" class="form-submit" style="width:100%">Login</button>
+                </form>
+                <p class="modal-switch">Don't have an account? <a onclick="showRegisterModal()">Sign Up</a></p>
+            </div>
+            <div id="register-form-section" style="display:none">
+                <h2 class="modal-title">Create Account</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group"><label>Full Name</label><input name="full_name" required></div>
+                    <div class="form-group"><label>Username</label><input name="username" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required
+                            minlength="4"></div>
+                    <div class="form-group"><label>Confirm Password</label><input type="password"
+                            name="confirm_password" required></div>
+                    <button type="submit" class="form-submit" style="width:100%">Create Account</button>
+                </form>
+                <p class="modal-switch">Already have an account? <a onclick="showLoginModal()">Login</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        let currentPage = 1;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const cat = params.get('category');
+            if (cat) {
+                document.getElementById('categoryFilter').value = cat;
+                const titles = { 'men-formal': "Men's Collection", 'women-formal': "Women's Collection" };
+                document.getElementById('shopTitle').textContent = titles[cat] || 'Our Collection';
+                document.getElementById('breadcrumbCurrent').textContent = titles[cat] || 'Shop';
+            }
+            loadProducts();
+        });
+
+        function searchProducts() { currentPage = 1; loadProducts(); }
+        function applyFilters() { currentPage = 1; loadProducts(); }
+
+        async function loadProducts() {
+            const container = document.getElementById('products-container');
+            showSkeletons(container, 8);
+
+            const search = document.getElementById('searchInput').value;
+            const category = document.getElementById('categoryFilter').value;
+            const price = document.getElementById('priceFilter').value;
+            const sort = document.getElementById('sortFilter').value;
+
+            let url = `${API}/products?page=${currentPage}&per_page=8&sort=${sort}`;
+            if (search) url += `&search=${encodeURIComponent(search)}`;
+            if (category) url += `&category=${category}`;
+            if (price) { const [min, max] = price.split('-'); url += `&min_price=${min}`; if (max) url += `&max_price=${max}`; }
+
+            try {
+                const res = await fetch(url);
+                const data = await res.json();
+
+                document.getElementById('resultCount').textContent = `Showing ${data.products.length} of ${data.total} products`;
+
+                if (data.products.length === 0) {
+                    container.innerHTML = '<div class="empty-state"><div class="empty-icon">🔍</div><h2>No Products Found</h2><p>Try adjusting your filters or search terms.</p></div>';
+                } else {
+                    container.innerHTML = data.products.map(createProductCard).join('');
+                }
+
+                renderPagination(data.page, data.total_pages);
+                renderActiveFilters(search, category, price);
+            } catch (err) {
+                container.innerHTML = '<p style="text-align:center;grid-column:1/-1;color:red;">Failed to load products</p>';
+            }
+        }
+
+        function renderPagination(page, totalPages) {
+            const el = document.getElementById('pagination');
+            if (totalPages <= 1) { el.innerHTML = ''; return; }
+            let html = `<button class="page-btn" ${page <= 1 ? 'disabled' : ''} onclick="goPage(${page - 1})">‹ Prev</button>`;
+            for (let i = 1; i <= totalPages; i++) {
+                html += `<button class="page-btn ${i === page ? 'active' : ''}" onclick="goPage(${i})">${i}</button>`;
+            }
+            html += `<button class="page-btn" ${page >= totalPages ? 'disabled' : ''} onclick="goPage(${page + 1})">Next ›</button>`;
+            el.innerHTML = html;
+        }
+
+        function goPage(p) { currentPage = p; loadProducts(); window.scrollTo({ top: 300, behavior: 'smooth' }); }
+
+        function renderActiveFilters(search, category, price) {
+            const el = document.getElementById('activeFilters');
+            let html = '';
+            if (search) html += `<span class="filter-tag">Search: ${search} <button onclick="document.getElementById('searchInput').value='';applyFilters()">✕</button></span>`;
+            if (category) html += `<span class="filter-tag">${category.replace('-', ' ')} <button onclick="document.getElementById('categoryFilter').value='';applyFilters()">✕</button></span>`;
+            if (price) html += `<span class="filter-tag">₹${price} <button onclick="document.getElementById('priceFilter').value='';applyFilters()">✕</button></span>`;
+            el.innerHTML = html;
+        }
+    </script>
+</body>
+
+</html>

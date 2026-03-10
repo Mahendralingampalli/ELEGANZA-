@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Learn about Eleganza - crafting premium formal wear since 2024. Our story, values, and commitment to quality.">
+    <meta name="theme-color" content="#0f0f1a">
+    <title>About Us | Eleganza</title>
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ELEGANZA</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li class="auth-logged-out"><span class="nav-btn" onclick="showLoginModal()">Login</span></li>
+                <li class="auth-logged-in" style="display:none"><span class="nav-btn"
+                        onclick="handleLogout()">Logout</span></li>
+                <li><a href="cart.html" class="cart-icon">Cart <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="page-hero">
+        <h1>Our Story</h1>
+        <p>Crafting elegance since 2024. Discover the passion behind every stitch.</p>
+    </div>
+
+    <main class="container">
+        <div class="breadcrumb"><a href="/">Home</a><span class="separator">›</span><span>About</span></div>
+
+        <div class="about-grid">
+            <div>
+                <h2 style="font-family:var(--heading);font-size:2rem;margin-bottom:1rem;color:var(--text)">Redefining
+                    Formal Wear</h2>
+                <p style="color:var(--text-light);line-height:1.8;margin-bottom:1rem">
+                    Eleganza was born from a simple belief: everyone deserves to feel extraordinary. Founded in 2024, we
+                    set out to create a destination where premium formal wear meets modern accessibility.
+                </p>
+                <p style="color:var(--text-light);line-height:1.8;margin-bottom:1rem">
+                    Our curated collection features hand-selected pieces crafted from the finest materials — Italian
+                    wool, mulberry silk, Egyptian cotton — each chosen for its quality, comfort, and timeless appeal.
+                </p>
+                <p style="color:var(--text-light);line-height:1.8">
+                    From boardroom power suits to red-carpet gowns, every item in our collection tells a story of
+                    craftsmanship and attention to detail. We believe that when you look your best, you feel your best.
+                </p>
+            </div>
+            <img src="https://images.pexels.com/photos/3184306/pexels-photo-3184306.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="Our Team" style="width:100%" width="600" height="400">
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-number">40+</div>
+                <div class="stat-label">Premium Products</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">10K+</div>
+                <div class="stat-label">Happy Customers</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Countries Shipped</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">4.8★</div>
+                <div class="stat-label">Average Rating</div>
+            </div>
+        </div>
+
+        <div class="about-grid" style="margin-top:3rem">
+            <img src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=600"
+                alt="Craftsmanship" style="width:100%" width="600" height="400">
+            <div>
+                <h2 style="font-family:var(--heading);font-size:2rem;margin-bottom:1rem;color:var(--text)">Our Promise
+                </h2>
+                <p style="color:var(--text-light);line-height:1.8;margin-bottom:1rem">
+                    <strong>✓ Quality First:</strong> Every product is inspected for perfection before it reaches you.
+                    We partner only with master tailors and artisans.
+                </p>
+                <p style="color:var(--text-light);line-height:1.8;margin-bottom:1rem">
+                    <strong>✓ Customer Care:</strong> Our dedicated support team is available 6 days a week to assist
+                    with sizing, styling advice, and order queries.
+                </p>
+                <p style="color:var(--text-light);line-height:1.8;margin-bottom:1rem">
+                    <strong>✓ Sustainability:</strong> We use eco-friendly packaging and partner with ethical
+                    manufacturers committed to fair labor practices.
+                </p>
+                <p style="color:var(--text-light);line-height:1.8">
+                    <strong>✓ Easy Returns:</strong> Not satisfied? Return any unworn item within 30 days for a full
+                    refund. No questions asked.
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ELEGANZA</h3>
+                <p>Premium Formal Wear Since 2024</p>
+            </div>
+            <div class="footer-links">
+                <a href="shop.html">Shop</a><a href="about.html">About</a><a href="contact.html">Contact</a>
+            </div>
+            <p class="footer-copy">&copy; 2026 Eleganza Formal Wear. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <div class="modal" id="auth-modal" onclick="if(event.target===this)closeModal()">
+        <div class="modal-content">
+            <button class="modal-close" onclick="closeModal()">✕</button>
+            <div id="login-form-section">
+                <h2 class="modal-title">Welcome Back</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="form-group"><label>Username</label><input name="username" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required>
+                    </div><button type="submit" class="form-submit" style="width:100%">Login</button>
+                </form>
+                <p class="modal-switch">No account? <a onclick="showRegisterModal()">Sign Up</a></p>
+            </div>
+            <div id="register-form-section" style="display:none">
+                <h2 class="modal-title">Create Account</h2>
+                <form onsubmit="handleRegister(event)">
+                    <div class="form-group"><label>Full Name</label><input name="full_name" required></div>
+                    <div class="form-group"><label>Username</label><input name="username" required></div>
+                    <div class="form-group"><label>Email</label><input type="email" name="email" required></div>
+                    <div class="form-group"><label>Password</label><input type="password" name="password" required
+                            minlength="4"></div>
+                    <div class="form-group"><label>Confirm</label><input type="password" name="confirm_password"
+                            required></div><button type="submit" class="form-submit" style="width:100%">Sign Up</button>
+                </form>
+                <p class="modal-switch">Have an account? <a onclick="showLoginModal()">Login</a></p>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

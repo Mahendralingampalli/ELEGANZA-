@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wishlist | Eleganza</title>
+    <meta name="description" content="Your saved items at Eleganza Formal Wear.">
+    <meta name="theme-color" content="#0f0f1a">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <nav>
+            <a href="/" class="logo">ELEGANZA</a>
+            <ul class="nav-links">
+                <li><a href="/">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="wishlist.html">♡ Wishlist</a></li>
+                <li><a href="orders.html">Orders</a></li>
+                <li><span class="nav-btn" onclick="handleLogout()">Logout</span></li>
+                <li><a href="cart.html" class="cart-icon">Cart <span id="cart-count">0</span></a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container" style="margin-top:2rem">
+        <div class="breadcrumb"><a href="/">Home</a><span class="separator">›</span><span>Wishlist</span></div>
+        <h2 class="section-title">My Wishlist ❤️</h2>
+        <div id="wishlist-container" class="wishlist-grid">
+            <div class="loading">Loading wishlist...</div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-brand">
+                <h3>ELEGANZA</h3>
+                <p>Premium Formal Wear Since 2024</p>
+            </div>
+            <p class="footer-copy">&copy; 2026 Eleganza Formal Wear. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        async function loadWishlist() {
+            const container = document.getElementById('wishlist-container');
+            try {
+                const res = await fetch('/api/wishlist', { credentials: 'include' });
+                if (res.status === 401) { window.location.href = '/'; return; }
+                const items = await res.json();
+
+                if (items.length === 0) {
+                    container.innerHTML = `<div class="empty-state" style="grid-column:1/-1">
+                    <div class="empty-icon">♡</div>
+                    <h2>Your Wishlist is Empty</h2>
+                    <p>Browse our collection and save items you love!</p>
+                    <a href="shop.html" class="cta-button" style="display:inline-block;margin-top:1rem;text-decoration:none">Explore Collection</a>
+                </div>`;
+                    return;
+                }
+
+                container.innerHTML = items.map(item => `
+                <div class="wishlist-card">
+                    <div class="product-image-wrap" onclick="window.location.href='product.html?id=${item.id}'" style="cursor:pointer">
+                        <img src="${item.image_url}" alt="${item.name}" class="product-image" style="height:280px">
+                        ${item.stock <= 5 ? `<span class="stock-badge">Only ${item.stock} left!</span>` : ''}
+                    </div>
+                    <div class="product-info">
+                        <h3 class="product-title">${item.name}</h3>
+                        <p class="product-price">₹${item.price.toFixed(2)}</p>
+                    </div>
+                    <div class="wishlist-actions">
+                        <button style="background:var(--accent);color:var(--primary)" onclick="addToCart(${item.id}, '${item.name.replace(/'/g, "\\'")}', ${item.price}, '${item.image_url}')">Add to Cart</button>
+                        <button style="background:transparent;color:#ff4757;border:1px solid #ff4757" onclick="removeWishlist(${item.id})">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+            } catch (err) {
+                container.innerHTML = '<p style="text-align:center;color:red">Failed to load wishlist</p>';
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', loadWishlist);
+    </script>
+</body>
+
+</html>
